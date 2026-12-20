@@ -109,3 +109,12 @@ El repositorio no debe contener contraseñas, tokens, claves privadas, credencia
 ## 11. Alcance del proyecto
 
 AgendaTurnos corresponde a una aplicación demostrativa con contenido estático. No cuenta con conexión a bases de datos, autenticación ni procesamiento real de reservas médicas.
+
+## 12. Control de versiones
+
+El proyecto utiliza Git para gestionar los cambios del código fuente
+y GitHub para mantener el repositorio remoto.
+
+Las modificaciones se organizan mediante ramas de trabajo y
+Pull Requests, permitiendo validar los cambios antes de incorporarlos
+a la rama principal.
