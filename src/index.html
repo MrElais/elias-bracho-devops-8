@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="AgendaTurnos: portal de información y solicitud de horas médicas.">
+
+    <title>AgendaTurnos | Centro Médico</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- ENCABEZADO PRINCIPAL -->
+    <header class="header">
+        <div class="container header-content">
+
+            <a href="index.html" class="logo">
+                <span class="logo-icon">+</span>
+                <span>Agenda<span class="logo-highlight">Turnos</span></span>
+            </a>
+
+            <nav class="navigation">
+                <a href="#inicio">Inicio</a>
+                <a href="#especialidades">Especialidades</a>
+                <a href="#horarios">Horarios</a>
+                <a href="#solicitud">Solicitar hora</a>
+            </nav>
+
+            <div class="service-status">
+                <span class="status-dot"></span>
+                Servicio disponible
+            </div>
+
+        </div>
+    </header>
+
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main>
+
+        <!-- SECCIÓN DE BIENVENIDA -->
+        <section class="hero" id="inicio">
+            <div class="container hero-content">
+
+                <div class="hero-text">
+                    <span class="section-label">CENTRO MÉDICO</span>
+
+                    <h1>
+                        Tu salud merece
+                        <span>la mejor atención.</span>
+                    </h1>
+
+                    <p>
+                        Encuentra especialidades médicas, consulta horarios
+                        disponibles y revisa nuestra información de atención
+                        en un solo lugar.
+                    </p>
+
+                    <a href="#solicitud" class="btn-primary">
+                        Consultar horas médicas
+                    </a>
+                </div>
+
+                <div class="hero-card">
+                    <div class="hero-card-icon">✚</div>
+                    <h2>Atención médica</h2>
+                    <p>Información y horarios disponibles para ti.</p>
+
+                    <div class="hero-card-footer">
+                        <span class="status-dot"></span>
+                        Portal operativo
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ESPECIALIDADES MÉDICAS -->
+        <section class="section" id="especialidades">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="section-label">NUESTROS SERVICIOS</span>
+                    <h2>Especialidades médicas</h2>
+                    <p>
+                        Conoce las especialidades disponibles en nuestro
+                        centro de atención.
+                    </p>
+                </div>
+
+                <div class="specialties-grid">
+
+                    <article class="specialty-card">
+                        <div class="specialty-icon">♥</div>
+                        <h3>Cardiología</h3>
+                        <p>Evaluación y cuidado de la salud cardiovascular.</p>
+                    </article>
+
+                    <article class="specialty-card">
+                        <div class="specialty-icon">✚</div>
+                        <h3>Medicina General</h3>
+                        <p>Atención médica integral y preventiva.</p>
+                    </article>
+
+                    <article class="specialty-card">
+                        <div class="specialty-icon">◉</div>
+                        <h3>Pediatría</h3>
+                        <p>Atención médica especializada para niños.</p>
+                    </article>
+
+                    <article class="specialty-card">
+                        <div class="specialty-icon">✿</div>
+                        <h3>Dermatología</h3>
+                        <p>Evaluación y cuidado de la salud de la piel.</p>
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- HORARIOS DISPONIBLES -->
+        <section class="section schedule-section" id="horarios">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="section-label">DISPONIBILIDAD</span>
+                    <h2>Horarios disponibles</h2>
+                    <p>
+                        Consulta algunos de los horarios de atención
+                        simulados para nuestras especialidades.
+                    </p>
+                </div>
+
+                <div class="schedule-table-wrapper">
+                    <table class="schedule-table">
+
+                        <thead>
+                            <tr>
+                                <th>Especialidad</th>
+                                <th>Fecha</th>
+                                <th>Horario</th>
+                                <th>Disponibilidad</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>Medicina General</td>
+                                <td>22/12/2026</td>
+                                <td>09:00 - 09:30</td>
+                                <td><span class="available">Disponible</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>Cardiología</td>
+                                <td>22/12/2026</td>
+                                <td>10:00 - 10:30</td>
+                                <td><span class="available">Disponible</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>Pediatría</td>
+                                <td>23/12/2026</td>
+                                <td>11:00 - 11:30</td>
+                                <td><span class="available">Disponible</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>Dermatología</td>
+                                <td>23/12/2026</td>
+                                <td>12:00 - 12:30</td>
+                                <td><span class="available">Disponible</span></td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+                </div>
+
+                <p class="schedule-note">
+                    * Los horarios presentados son demostrativos y no
+                    representan disponibilidad médica en tiempo real.
+                </p>
+
+            </div>
+        </section>
+
+
+        <!-- FORMULARIO DE SOLICITUD -->
+        <section class="section" id="solicitud">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="section-label">SOLICITUD DE ATENCIÓN</span>
+                    <h2>Consulta una hora médica</h2>
+                    <p>
+                        Completa los siguientes campos para visualizar
+                        el formulario de solicitud.
+                    </p>
+                </div>
+
+                <div class="form-container">
+
+                    <form class="appointment-form">
+
+                        <div class="form-group">
+                            <label for="nombre">Nombre completo</label>
+                            <input
+                                type="text"
+                                id="nombre"
+                                name="nombre"
+                                placeholder="Ingresa tu nombre"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="especialidad">Especialidad</label>
+                            <select id="especialidad" name="especialidad">
+                                <option value="">Selecciona una especialidad</option>
+                                <option>Medicina General</option>
+                                <option>Cardiología</option>
+                                <option>Pediatría</option>
+                                <option>Dermatología</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="fecha">Fecha preferida</label>
+                            <input
+                                type="date"
+                                id="fecha"
+                                name="fecha"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="horario">Horario preferido</label>
+                            <select id="horario" name="horario">
+                                <option value="">Selecciona un horario</option>
+                                <option>09:00 - 09:30</option>
+                                <option>10:00 - 10:30</option>
+                                <option>11:00 - 11:30</option>
+                                <option>12:00 - 12:30</option>
+                            </select>
+                        </div>
+
+                        <button type="button" class="btn-primary form-button">
+                            Solicitud demostrativa
+                        </button>
+
+                        <p class="form-note">
+                            Formulario demostrativo. No se envían ni almacenan
+                            datos personales.
+                        </p>
+
+                    </form>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="footer">
+        <div class="container footer-content">
+
+            <a href="#inicio" class="logo footer-logo">
+                <span class="logo-icon">+</span>
+                <span>Agenda<span class="logo-highlight">Turnos</span></span>
+            </a>
+
+            <p>
+                Portal demostrativo de información y solicitud de horas médicas.
+            </p>
+
+            <p class="copyright">
+                © 2026 AgendaTurnos - Proyecto académico DevOps, Elias Bracho.
+            </p>
+
+        </div>
+    </footer>
+
+</body>
+</html>

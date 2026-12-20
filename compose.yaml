@@ -1,0 +1,20 @@
+# Configuración de servicios de AgendaTurnos
+services:
+
+  # Servicio web del portal médico
+  agendaturnos:
+
+    # Construir imagen utilizando nuestro Dockerfile
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    # Nombre del contenedor
+    container_name: agendaturnos-web
+
+    # Publicar el servicio en el puerto 8080 del equipo
+    ports:
+      - "8080:80"
+
+    # Reiniciar automáticamente si el contenedor se detiene
+    restart: unless-stopped
