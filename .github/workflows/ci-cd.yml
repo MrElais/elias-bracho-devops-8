@@ -34,9 +34,9 @@ jobs:
       - name: Construir imagen de AgendaTurnos
         run: docker build -t agendaturnos:ci .
 
-  # JOB 2: Comprobar la estructura y el contenido de la aplicación.
+   # JOB 2: Comprobar archivos, contenido y funcionamiento HTTP.
   test:
-    name: Test - Validación de archivos
+    name: Test - Validación de archivos y pruebas HTTP
     runs-on: ubuntu-latest
     needs: build
 
@@ -51,6 +51,8 @@ jobs:
           test -f src/index.html
           test -f src/styles.css
           test -f src/verificacion.html
+          test -f src/404.html
+          test -f nginx/default.conf
           test -f Dockerfile
           test -f compose.yaml
 
@@ -62,8 +64,44 @@ jobs:
       - name: Verificar contenido de la imagen
         run: |
           docker run --rm --entrypoint sh agendaturnos:test -c \
-            "test -f /usr/share/nginx/html/index.html && test -f /usr/share/nginx/html/verificacion.html"
+            "test -f /usr/share/nginx/html/index.html && test -f /usr/share/nginx/html/verificacion.html && test -f /usr/share/nginx/html/404.html"
 
+      # Iniciar el contenedor para realizar pruebas HTTP.
+      - name: Ejecutar contenedor para pruebas HTTP
+        run: docker run -d --name agendaturnos-test -p 8080:80 agendaturnos:test
+
+      # Esperar a que Nginx esté disponible.
+      - name: Esperar disponibilidad del servicio
+        run: |
+          for i in {1..10}; do
+            if curl --fail --silent http://localhost:8080/ > /dev/null; then
+              echo "AgendaTurnos está disponible."
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "El servicio no respondió a tiempo."
+          exit 1
+
+      # Validar las respuestas HTTP de las páginas.
+      - name: Ejecutar pruebas HTTP
+        run: |
+          curl --fail --silent http://localhost:8080/ > /dev/null
+          echo "Página principal: HTTP 200"
+
+          curl --fail --silent http://localhost:8080/verificacion.html > /dev/null
+          echo "Página de verificación: HTTP 200"
+
+          test "$(curl -s -o /dev/null -w "%{http_code}" http://localhost:8080/ruta-inexistente)" = "404"
+          echo "Ruta inexistente: HTTP 404"
+
+          curl --silent http://localhost:8080/ruta-inexistente | grep -q "¡Ups! Página no encontrada"
+          echo "Página 404 personalizada: contenido correcto."
+
+      # Eliminar el contenedor de pruebas incluso si alguna prueba falla.
+      - name: Limpiar contenedor de pruebas HTTP
+        if: always()
+        run: docker rm -f agendaturnos-test || true
   # JOB 3: Despliegue simulado y controlado.
   # Solo se ejecuta en push a main y después de build y test.
   deploy:

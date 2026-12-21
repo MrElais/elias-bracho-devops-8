@@ -11,6 +11,8 @@ RUN rm -rf /usr/share/nginx/html/*
 # Copiar los archivos de la aplicación al servidor web
 COPY src/ /usr/share/nginx/html/
 
+COPY nginx/default.conf /etc/nginx/conf.d/default.conf
+
 # Documentar el puerto utilizado por Nginx
 EXPOSE 80
 
